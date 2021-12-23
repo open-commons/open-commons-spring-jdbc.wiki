@@ -1,4 +1,5 @@
-Welcome to the open-commons-spring-jdbc wiki!
+# open-commons-spring-jdbc
+Open Commons for Spring JDBC
 
 
 # History
