@@ -93,6 +93,12 @@ public class UserDaoImpl extends AbstractGenericRepository<TableEntity> implemen
 ...
 ```
 
+__그 외 메소드__
+- ```selectMultiByForPagination(Method, int, int, Object...)```: 주어진 메소드를 이용하여 Pagination이 적용된 여러 개의 데이터를 제공.
+- ```selectMultiByForPagination(Method, int, int, Object[], String...)```: 주어진 메소드를 이용하여 Pagination이 적용된 지정된 컬럼정보만을 포함한 여러 개의 데이터를 제공.
+- ```selectMultiOrderByForPagination(Method, int, int, Object[], String...)```: 주어진 메소드, 파라미터를 이용하여 정렬, Pagination이 적용된 여러 개의 데이터를 제공.
+- ```selectMultiOrderByForPagination(Method, int, int, Object[], String[], String...)```: 주어진 메소드, 파라미터를 이용하여 정렬, Pagination이 적용된 지정된 컬럼정보만을 포함한 여러 개의 데이터를 제공.
+
 
 ## 정렬 (```OrderBy```)
 아래 예제코드는 정렬기능에 대한 기본적인 내용이며, 그 외 메소드를 이용하여 확장된 기능을 구현할 수 있습니다.
@@ -107,3 +113,12 @@ public class UserDaoImpl extends AbstractGenericRepository<TableEntity> implemen
 }
 ...
 ```
+
+__그 외 메소드__
+- ```selectMultiOrderBy(Method, Object[], String...)```: 주어진 메소드, 파라미터를 이용하여 정렬이 적용된 여러 개의 데이터를 제공.
+- ```selectMultiOrderBy(Method, Object[], String[], String...)```: 주어진 메소드, 파라미터를 이용하여 정렬이 적용된 지정된 컬럼정보만을 포함한 여러 개의 데이터를 제공.
+- ```selectMultiOrderBy(Object[], String...)```: 주어진 파라미터를 이용하여 정렬이 적용된 여러 개의 데이터를 제공.
+- ```selectMultiOrderBy(Object[], String[], String...)```: 주어진 파라미터를 이용하여 정렬이 적용된 지정된 컬럼정보만을 포함한 여러 개의 데이터를 제공.
+- ```selectMultiOrderByForPagination(Method, int, int, Object[], String...)```: 주어진 메소드, 파라미터를 이용하여 정렬, Pagination이 적용된 여러 개의 데이터를 제공.
+- ```selectMultiOrderByForPagination(Method, int, int, Object[], String[], String...)```: 주어진 메소드, 파라미터를 이용하여 정렬, Pagination이 적용된 지정된 컬럼정보만을 포함한 여러 개의 데이터를 제공.
+
