@@ -23,7 +23,7 @@ __[중요 메소드]__
 ```proected``` 접근자로 제공하고 있는 CRUD 지원 메소드들은 DAO 인터페이스에서 정의한 기능을 구현한 메소드에서 호출하는 함수들로써,\
 파라미터 또는 메소드 정보를 전달받아 쿼리를 자동으로 생성하여 실행합니다.\
 ```{DAO}.{method}(...)```의 파라미터만으로 해당 메소드를 찾지 못하는 경우 아래 기능을 이용하여 메소드를 찾을 수 있습니다.
-- ```getCurrentMethod(Class<?>...)```: 파라미터의 ```Class<?>```를 이용하여 호출한 [Method](https://docs.oracle.com/javase/8/docs/api/java/lang/reflect/Method.html){:target="_new"} 를 제공.
+- ```getCurrentMethod(Class<?>...)```: 파라미터의 ```Class<?>```를 이용하여 호출한 <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/reflect/Method.html" target="_new">Method</a> 를 제공.
 - ```getCurrentMethod(int, Class<?>...)```: 
 - ```getCurrentMethod(int, Object...)```: 
 - ```getCurrentMethod(Object...)```: 
