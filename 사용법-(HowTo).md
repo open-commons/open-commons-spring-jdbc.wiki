@@ -94,7 +94,7 @@ public class UserDaoImpl extends AbstractGenericRepository<TableEntity> implemen
 ```
 
 
-## 정렬 (OrderBy)
+## 정렬 (```OrderBy```)
 아래 예제코드는 정렬기능에 대한 기본적인 내용이며, 그 외 메소드를 이용하여 확장된 기능을 구현할 수 있습니다.
 ```
 ...
