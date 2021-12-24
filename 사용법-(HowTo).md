@@ -4,9 +4,11 @@
 ...
 public interface IUserDao<T> extends IRepoistory<T> {
   ...
+  public List<T> select(@Min(0) int offset, @Min(1) int limit);
   public T selectById(@NotEmpty String id);
-  public List<T> selectByIds(@NotEmpty String ... ids);
   public List<T> selectByGroup(@NotEmpty String group);
+  public List<T> selectByGroup(@NotEmpty String group, String ... orderBy);
+  public List<T> selectByIds(@NotEmpty String ... ids);
   public List<T> update(@NotNull T data, @NotEmpty String id);
   ...
 }
@@ -18,13 +20,19 @@ public interface IUserDao<T> extends IRepoistory<T> {
 ...
 public class UserDaoImpl extends AbstractGenericRepository<TableEntity> implements IUserDao<TableEntity> {
   ...
+  public List<TableEntity> select(@Min(0) int offset, @Min(1) int limit) {
+    ...
+  }
   public TableEntity selectById(@NotEmpty @JdbcVariableBinder(name = "id") String id) {
     ...
   }
-  public List<TableEntity> selectById(@NotEmpty @JdbcVariableBinder(name = "id", operator = WhereCompare.IN ) String ... ids) {
+  public List<TableEntity> selectByGroup(@NotEmpty @JdbcVariableBinder(name = "group") String group) {
     ...
   }
-  public List<TableEntity> selectByGroup(@NotEmpty @JdbcVariableBinder(name = "group") String group) {
+  public List<TableEntity> selectByGroupd(@NotEmpty @JdbcVariableBinder(name = "group") String group, String ... orderBy) {
+    ...
+  }
+  public List<TableEntity> selectById(@NotEmpty @JdbcVariableBinder(name = "id", operator = WhereCompare.IN ) String ... ids) {
     ...
   }
   public List<T> update(@NotNull T data, @NotEmpty String id){
@@ -72,7 +80,30 @@ public class UserDaoImpl extends AbstractGenericRepository<TableEntity> implemen
 ```
 
 ## Pagination
+아래 예제코드는 Pagination에 대한 기본적인 내용이며, 그 외 메소드를 이용하여 확장된 기능을 구현할 수 있습니다.
+```
+...
+public class UserDaoImpl extends AbstractGenericRepository<TableEntity> implements IUserDao<TableEntity> {
+  ...
+  public List<TableEntity> select(@Min(0) int offset, @Min(1) int limit) {
+    return selectMultiByForPagination(getCurrentMethod(offset, limit), offset, limit);
+  }
+  ...
+}
+...
+```
 
 
-## 정렬OrderBy
-
+## 정렬 (OrderBy)
+아래 예제코드는 정렬기능에 대한 기본적인 내용이며, 그 외 메소드를 이용하여 확장된 기능을 구현할 수 있습니다.
+```
+...
+public class UserDaoImpl extends AbstractGenericRepository<TableEntity> implements IUserDao<TableEntity> {
+  ...
+  public List<TableEntity> selectByGroupd(@NotEmpty @JdbcVariableBinder(name = "group") String group, String ... orderBy) {
+    return selectMultiByOrderBy(getCurrentMethod(String.class, String[].class), group, orderBy);
+  }
+  ...
+}
+...
+```
