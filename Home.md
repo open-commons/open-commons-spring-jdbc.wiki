@@ -1,5 +1,6 @@
 # open-commons-spring-jdbc
-Open Commons for Spring JDBC
+Spring-JDBC에 기반하여 보다 손쉽게 개발하기 위한 코드 모음.
+
 
 
 # History
