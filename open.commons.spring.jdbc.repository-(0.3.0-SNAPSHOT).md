@@ -45,7 +45,7 @@ DAO 구현 클래스에서 정의한 메소드의 파라미터 중에 [@JdbcVari
 - ```updateBy(T, Method, Object...)```: 주어진 메소드, 파라미터를 이용하여 데이터를 변경.
 - ```updateBy(T, Object...)```: 주어진 파라미터를 이용하여 데이터를 변경.
 
-### DAO 구현클래스의 Method 찾기
+### [DAO 구현클래스의 Method 찾기]
 
 ```{DAO}.{method}(...)```의 파라미터만으로 해당 메소드를 찾지 못하는 경우 아래 기능을 이용하여 메소드를 찾을 수 있습니다.
 - ```getCurrentMethod(Class<?>...)```: 파라미터의 ```Class<?>```를 이용하여 자신을 호출한 [Method](https://docs.oracle.com/javase/8/docs/api/java/lang/reflect/Method.html) 를 제공.
