@@ -1,1 +1,0 @@
-Go to [HowTo](https://github.com/parkjunhong/open-commons-spring-jdbc/wiki/%EC%82%AC%EC%9A%A9%EB%B2%95-(HowTo))
