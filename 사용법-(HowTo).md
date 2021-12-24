@@ -1,5 +1,5 @@
-# 인터페이스 정의와 구현
-새로운 기능(```interface```)을 정의할 때는 반드시 [IRepository&lt;T&gt;](https://github.com/parkjunhong/open-commons-spring-jdbc/blob/0.3.0-SNAPSHOT/src/main/java/open/commons/spring/jdbc/repository/IGenericRepository.java)를 ```extends``` 해야 합니다.\
+# 인터페이스 선언과 구현
+새로운 기능(```interface```)을 정의할 때는 반드시 [IRepository&lt;T&gt;](https://github.com/parkjunhong/open-commons-spring-jdbc/blob/0.3.0-SNAPSHOT/src/main/java/open/commons/spring/jdbc/repository/IGenericRepository.java)를 ```extends``` 해야 합니다.
 ```
 ...
 public interface IUserDao<T> extends IRepoistory<T> {
